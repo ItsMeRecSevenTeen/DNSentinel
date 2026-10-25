@@ -151,10 +151,12 @@ activemq-data/
 
 # Environments
 .env
+.env.*
 .envrc
 .venv
 env/
 venv/
+.venv/
 ENV/
 env.bak/
 venv.bak/
@@ -218,3 +220,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Secretos
+*.pem
+*.key
+*.crt
+*.pfx
+
+# Bases de datos
+*.db
+*.sqlite
+*.sqlite3
+/data/*.db
+logs/
+
+# Entornos
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
