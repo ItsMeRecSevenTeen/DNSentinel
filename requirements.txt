@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+scapy
+requests
+python-multipart
+qrcode[pil]
+python-telegram-bot>=20.0
+dnslib
+requests
+
