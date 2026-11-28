@@ -239,3 +239,6 @@ logs/
 *.swo
 .DS_Store
 Thumbs.db
+
+#Pruebas
+prueba.py
