@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identificar Dispositivo</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 1rem; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 2rem; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .icon { font-size: 3rem; margin-bottom: 1rem; }
+        h1 { color: #38bdf8; font-size: 1.5rem; margin-bottom: 0.5rem; }
+        p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.4; }
+        .info-box { background: #0f172a; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; text-align: left; }
+        .info-box div { margin-bottom: 0.5rem; font-size: 0.85rem; color: #cbd5e1; }
+        .info-box strong { color: #38bdf8; display: inline-block; width: 50px; }
+        input[type="text"] { width: 100%; padding: 0.9rem; background: #0f172a; border: 1px solid #475569; border-radius: 6px; color: #fff; font-size: 1rem; margin-bottom: 1rem; outline: none; text-align: center; }
+        input:focus { border-color: #38bdf8; }
+        .btn { width: 100%; padding: 1rem; background: #0284c7; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .btn:hover { background: #0369a1; }
+        .success { color: #10b981; font-weight: bold; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">📱</div>
+        <h1>¿Quién soy?</h1>
+        <p>Sentinela ha detectado tu dispositivo en la red. Asigna un nombre para identificarte en el Dashboard.</p>
+        
+        {% if success %}
+            <div class="success">¡Alias guardado exitosamente! Ya puedes cerrar esta ventana.</div>
+        {% endif %}
+
+        <div class="info-box">
+            <div><strong>IP:</strong> {{ device.ip_address }}</div>
+            <div><strong>MAC:</strong> {{ device.mac_address }}</div>
+            <div><strong>OS:</strong> {{ device.os_name if device.os_name else 'Desconocido' }}</div>
+        </div>
+
+        <form action="/whoami" method="POST">
+            <input type="text" name="alias" placeholder="Ej: iPhone de Arturo" value="{{ device.alias if device.alias else '' }}" required autocomplete="off">
+            <button type="submit" class="btn">Guardar mi Alias</button>
+        </form>
+    </div>
+</body>
+</html>

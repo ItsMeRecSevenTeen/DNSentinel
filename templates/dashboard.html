@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinela DNS - Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+        .header h1 { color: #38bdf8; font-size: 1.8rem; }
+        .status-badge { background: #059669; color: white; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        
+        .table-container { background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #0f172a; color: #94a3b8; font-size: 0.85rem; padding: 1rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #334155; }
+        td { padding: 1rem; border-bottom: 1px solid #334155; font-size: 0.9rem; color: #cbd5e1; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #334155; }
+        
+        .mac-col { font-family: monospace; color: #94a3b8; }
+        .alias-col { font-weight: 600; color: #fff; }
+        .os-badge { display: inline-block; background: #0ea5e9; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .os-unknown { background: #475569; }
+
+	.btn-qr { background: #38bdf8; color: #0f172a; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem; margin-left: 1rem; transition: 0.2s; }
+	.btn-qr:hover { background: #0ea5e9; color: white; }
+	.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 1000; }
+	.modal-content { background: #1e293b; padding: 2rem; border-radius: 12px; text-align: center; border: 1px solid #334155; }
+	.modal-content h2 { color: #38bdf8; margin-bottom: 0.5rem; font-size: 1.4rem;}
+	.modal-content p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem; }
+	.modal-content img { border-radius: 8px; margin: 1rem 0; width: 220px; height: 220px; border: 4px solid #f8fafc; }
+	.btn-close { background: #475569; color: white; padding: 0.7rem 2rem; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
+	.btn-close:hover { background: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+    		<div style="display: flex; align-items: center;">
+        		<h1>🛡️ Sentinela DNS - Laboratorio MISTI</h1>
+        		<button class="btn-qr" onclick="document.getElementById('qrModal').style.display='flex'">📱 Identificar Dispositivo</button>
+    		</div>
+    		<div class="status-badge">Servicio Activo</div>
+	</div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alias del Equipo</th>
+                        <th>Dirección IP</th>
+                        <th>Dirección MAC</th>
+                        <th>Fabricante (OUI)</th>
+                        <th>Sistema Operativo (DHCP)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dev in devices %}
+                    <tr>
+                        <td class="alias-col">{{ dev.alias if dev.alias else dev.vendor }}</td>
+                        <td>{{ dev.ip_address }}</td>
+                        <td class="mac-col">{{ dev.mac_address }}</td>
+                        <td>{{ dev.vendor }}</td>
+                        <td>
+                            {% if dev.os_name %}
+                                <span class="os-badge">{{ dev.os_name }}</span>
+                            {% else %}
+                                <span class="os-badge os-unknown">Esperando conexión...</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #94a3b8;">No hay dispositivos registrados en la red.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+<!-- Modal del Código QR -->
+<div id="qrModal" class="modal">
+    <div class="modal-content">
+        <h2>¿No sabes quién eres?</h2>
+        <p>Escanea este código con tu celular<br>para asignar tu alias en la red.</p>
+        <img src="/api/qr" alt="Código QR Auto-Buzzer">
+        <button class="btn-close" onclick="document.getElementById('qrModal').style.display='none'">Cerrar</button>
+    </div>
+</div>
+</body>
+</html>
